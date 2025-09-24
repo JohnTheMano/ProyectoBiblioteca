@@ -8,25 +8,25 @@ namespace ProyectoBiblioteca
         {
             Biblioteca bib = new Biblioteca();
 
-            bib.AgregarLibro("El área 18", "Fontanarrosa", "De La Flor");
-            bib.AgregarLibro("La uruguaya", "Mairal", "Emecé");
-            bib.AgregarLibro("Cadáver exquisito", "Bazterrica", "Alfaguara");
+            bib.agregarLibro("El área 18", "Fontanarrosa", "De La Flor");
+            bib.agregarLibro("La uruguaya", "Mairal", "Emecé");
+            bib.agregarLibro("Cadáver exquisito", "Bazterrica", "Alfaguara");
 
-            bib.AltaLector("Lucía Fernández", "33222444");
-            bib.AltaLector("Tomás Rivero", "33445566");
+            bib.altaLector("Lucía Fernández", "33222444");
+            bib.altaLector("Tomás Rivero", "33445566");
 
-            bib.ListarLibros();
+            bib.listarLibros();
 
-            Console.WriteLine(bib.PrestarLibro("El área 18", "33222444"));
-            Console.WriteLine(bib.PrestarLibro("La uruguaya", "33222444"));
-            Console.WriteLine(bib.PrestarLibro("Cadáver exquisito", "33222444"));
+            Console.WriteLine(bib.prestarLibro("El área 18", "33222444"));
+            Console.WriteLine(bib.prestarLibro("La uruguaya", "33222444"));
+            Console.WriteLine(bib.prestarLibro("Cadáver exquisito", "33222444"));
 
-            Console.WriteLine(bib.PrestarLibro("El área 18", "33222444"));  // Ya no está
-            Console.WriteLine(bib.PrestarLibro("La uruguaya", "33445566"));  // Ya no está
+            Console.WriteLine(bib.prestarLibro("El área 18", "33222444"));  // Ya no está
+            Console.WriteLine(bib.prestarLibro("La uruguaya", "33445566"));  // Ya no está
 
-            Console.WriteLine(bib.PrestarLibro("La uruguaya", "99999999"));  // Lector no existe
+            Console.WriteLine(bib.prestarLibro("La uruguaya", "99999999"));  // Lector no existe
 
-            bib.ListarLibros();
+            bib.listarLibros();
 
             Console.ReadLine();
         }

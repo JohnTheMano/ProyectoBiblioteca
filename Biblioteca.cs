@@ -18,7 +18,7 @@ namespace ProyectoBiblioteca
             lectores = new List<Lector>();
         }
 
-        private Libro BuscarLibro(string titulo)
+        private Libro buscarLibro(string titulo)
         {
             foreach (Libro libro in libros)
             {
@@ -30,7 +30,7 @@ namespace ProyectoBiblioteca
             return null;
         }
 
-        private Lector BuscarLector(string dni)
+        private Lector buscarLector(string dni)
         {
             foreach (Lector lector in lectores)
             {
@@ -42,9 +42,9 @@ namespace ProyectoBiblioteca
             return null;
         }
 
-        public bool AgregarLibro(string titulo, string autor, string editorial)
+        public bool agregarLibro(string titulo, string autor, string editorial)
         {
-            if (BuscarLibro(titulo) == null)
+            if (buscarLibro(titulo) == null)
             {
                 libros.Add(new Libro(titulo, autor, editorial));
                 return true;
@@ -52,9 +52,9 @@ namespace ProyectoBiblioteca
             return false;
         }
 
-        public bool EliminarLibro(string titulo)
+        public bool eliminarLibro(string titulo)
         {
-            Libro libro = BuscarLibro(titulo);
+            Libro libro = buscarLibro(titulo);
             if (libro != null)
             {
                 libros.Remove(libro);
@@ -63,7 +63,7 @@ namespace ProyectoBiblioteca
             return false;
         }
 
-        public void ListarLibros()
+        public void listarLibros()
         {
             Console.WriteLine("Listado de libros en la biblioteca:");
             foreach (Libro libro in libros)
@@ -72,9 +72,9 @@ namespace ProyectoBiblioteca
             }
         }
 
-        public bool AltaLector(string nombre, string dni)
+        public bool altaLector(string nombre, string dni)
         {
-            if (BuscarLector(dni) == null)
+            if (buscarLector(dni) == null)
             {
                 lectores.Add(new Lector(nombre, dni));
                 return true;
@@ -82,15 +82,15 @@ namespace ProyectoBiblioteca
             return false;
         }
 
-        public string PrestarLibro(string titulo, string dni)
+        public string prestarLibro(string titulo, string dni)
         {
-            Lector lector = BuscarLector(dni);
+            Lector lector = buscarLector(dni);
             if (lector == null)
             {
                 return "LECTOR INEXISTENTE";
             }
 
-            Libro libro = BuscarLibro(titulo);
+            Libro libro = buscarLibro(titulo);
             if (libro == null)
             {
                 return "LIBRO INEXISTENTE";
